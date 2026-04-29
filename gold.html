@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Gold Investment — FutureFund Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root {
+  --navy:#0a1628;
+  --navy2:#0f2040;
+  --blue:#1a6bff;
+  --blue-light:#3d8bff;
+  --teal:#00d4aa;
+  --teal-dark:#00b894;
+  --gold:#f4c542;
+  --red:#ff4d6d;
+  --surface:#111e35;
+  --surface2:#162338;
+  --card:#1a2d4a;
+  --border:rgba(255,255,255,0.07);
+  --text:#e8edf5;
+  --text-muted:#7a8fa8;
+  --text-dim:#4a607a;
+  --font-head:'Syne',sans-serif;
+  --font-body:'DM Sans',sans-serif;
+  --radius:16px;
+  --radius-sm:8px;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html {
+  scroll-behavior:smooth;
+}
+
+body {
+  font-family:var(--font-body);
+  background:var(--navy);
+  color:var(--text);
+  line-height:1.7;
+  overflow-x:hidden;
+}
+
+::-webkit-scrollbar {
+  width:6px;
+}
+
+::-webkit-scrollbar-track {
+  background:var(--navy);
+}
+
+::-webkit-scrollbar-thumb {
+  background:var(--blue);
+  border-radius:3px;
+}
+
+nav {
+  position:fixed;
+  top:0;
+  left:0;
+  right:0;
+  z-index:1000;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 40px;
+  height:70px;
+  background:rgba(10,22,40,0.92);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+}
+
+.nav-logo {
+  font-family:var(--font-head);
+  font-size:1.35rem;
+  font-weight:800;
+  background:linear-gradient(135deg,var(--blue),var(--teal));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  text-decoration:none;
+}
+
+.nav-links {
+  display:flex;
+  align-items:center;
+  gap:4px;
+  list-style:none;
+}
+
+.nav-links a {
+  color:var(--text-muted);
+  text-decoration:none;
+  font-size:0.85rem;
+  font-weight:500;
+  padding:7px 13px;
+  border-radius:8px;
+  transition:all 0.25s;
+  white-space:nowrap;
+}
+
+.nav-links a:hover,.nav-links a.active {
+  color:var(--text);
+  background:rgba(26,107,255,0.15);
+}
+
+.nav-login {
+  background:linear-gradient(135deg,var(--blue),var(--teal-dark)) !important;
+  color:white !important;
+  padding:7px 18px !important;
+}
+
+.nav-user-chip {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  background:rgba(0,212,170,0.1);
+  border:1px solid rgba(0,212,170,0.2);
+  border-radius:100px;
+  padding:5px 14px;
+  font-size:0.84rem;
+}
+
+.nav-user-dot {
+  color:var(--teal);
+  font-size:0.6rem;
+}
+
+.nav-logout-btn {
+  background:none;
+  border:none;
+  color:var(--text-muted);
+  cursor:pointer;
+  font-size:0.78rem;
+  font-family:var(--font-body);
+  padding:0;
+  margin-left:4px;
+}
+
+.nav-logout-btn:hover {
+  color:var(--red);
+}
+
+.hamburger {
+  display:none;
+  flex-direction:column;
+  gap:5px;
+  cursor:pointer;
+  padding:5px;
+}
+
+.hamburger span {
+  width:24px;
+  height:2px;
+  background:var(--text);
+  border-radius:2px;
+}
+
+.mobile-menu {
+  display:none;
+  position:fixed;
+  top:70px;
+  left:0;
+  right:0;
+  z-index:999;
+  background:var(--navy2);
+  border-bottom:1px solid var(--border);
+  padding:20px;
+  flex-direction:column;
+  gap:4px;
+}
+
+.mobile-menu a {
+  display:block;
+  color:var(--text-muted);
+  text-decoration:none;
+  padding:10px 16px;
+  border-radius:8px;
+  font-size:0.9rem;
+}
+
+.mobile-menu.open {
+  display:flex;
+}
+
+.page-header {
+  padding:120px 40px 60px;
+  background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(244,197,66,0.1) 0%,transparent 70%),var(--navy);
+}
+
+.container {
+  max-width:1100px;
+  margin:0 auto;
+}
+
+.section-label {
+  font-size:0.78rem;
+  font-weight:600;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:12px;
+}
+
+.page-header h1 {
+  font-family:var(--font-head);
+  font-size:clamp(2rem,4vw,3.5rem);
+  font-weight:800;
+  margin-bottom:12px;
+}
+
+.page-header p {
+  color:var(--text-muted);
+  font-size:1rem;
+  max-width:600px;
+}
+
+.detail-section {
+  padding:60px 40px;
+}
+
+.two-col {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:32px;
+  margin-bottom:40px;
+}
+
+.info-box {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:28px;
+}
+
+.info-box h4 {
+  font-family:var(--font-head);
+  font-weight:700;
+  margin-bottom:12px;
+}
+
+.info-box ul {
+  list-style:none;
+}
+
+.info-box ul li {
+  font-size:0.87rem;
+  color:var(--text-muted);
+  padding:5px 0;
+  display:flex;
+  gap:8px;
+  border-bottom:1px solid rgba(255,255,255,0.04);
+}
+
+.info-box ul li:last-child {
+  border-bottom:none;
+}
+
+.info-box ul li::before {
+  content:'→';
+  color:var(--gold);
+  flex-shrink:0;
+}
+
+.chart-wrap {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:28px;
+  margin-bottom:32px;
+}
+
+.gold-prices {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:16px;
+  margin-bottom:32px;
+}
+
+.gold-card {
+  background:var(--card);
+  border:1px solid rgba(244,197,66,0.2);
+  border-radius:var(--radius);
+  padding:22px;
+  text-align:center;
+}
+
+.gold-card .city {
+  font-size:0.8rem;
+  color:var(--text-muted);
+  margin-bottom:6px;
+}
+
+.gold-card .price {
+  font-family:var(--font-head);
+  font-size:1.6rem;
+  font-weight:800;
+  color:var(--gold);
+}
+
+.gold-card .unit {
+  font-size:0.75rem;
+  color:var(--text-dim);
+}
+
+.gold-card .change {
+  font-size:0.78rem;
+  margin-top:6px;
+}
+
+.change.up {
+  color:var(--teal);
+}
+
+.change.down {
+  color:var(--red);
+}
+
+.sibling-nav {
+  display:flex;
+  gap:12px;
+  margin-top:40px;
+  flex-wrap:wrap;
+}
+
+.sibling-btn {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--radius-sm);
+  padding:10px 20px;
+  text-decoration:none;
+  color:var(--text-muted);
+  font-size:0.85rem;
+  transition:all 0.2s;
+}
+
+.sibling-btn:hover {
+  border-color:var(--blue);
+  color:var(--text);
+}
+
+footer {
+  background:var(--navy2);
+  border-top:1px solid var(--border);
+  padding:40px 40px 24px;
+}
+
+.footer-bottom {
+  border-top:1px solid var(--border);
+  padding-top:20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+
+.footer-bottom p {
+  color:var(--text-dim);
+  font-size:0.8rem;
+}
+
+@media(max-width:900px) {
+  nav {
+    padding:0 20px;
+  }
+
+  .nav-links {
+    display:none;
+  }
+
+  .hamburger {
+    display:flex;
+  }
+
+  .two-col {
+    grid-template-columns:1fr;
+  }
+
+  .detail-section {
+    padding:40px 24px;
+  }
+
+  .page-header {
+    padding:100px 24px 40px;
+  }
+
+  .gold-prices {
+    grid-template-columns:1fr 1fr;
+  }
+}
+</style>
+</head>
+<body>
+<div id="nav-placeholder"></div>
+<div class="page-header"><div class="container">
+  <div class="section-label">Investment Type</div>
+  <h1>🥇 Gold Investment</h1>
+  <p>India's timeless safe-haven asset. Gold acts as a currency hedge, inflation protector, and portfolio stabiliser. Available via physical gold, Sovereign Gold Bonds, ETFs, or digital gold.</p>
+</div></div>
+<div class="detail-section"><div class="container">
+  <div class="section-label" style="margin-bottom:16px;">Live Gold Prices (per 10 grams, 24K)</div>
+  <div class="gold-prices">
+    <div class="gold-card"><div class="city">Mumbai</div><div class="price">₹72,450</div><div class="unit">per 10g · 24K</div><div class="change up">▲ +0.32%</div></div>
+    <div class="gold-card"><div class="city">Delhi</div><div class="price">₹72,600</div><div class="unit">per 10g · 24K</div><div class="change up">▲ +0.28%</div></div>
+    <div class="gold-card"><div class="city">Pune</div><div class="price">₹72,400</div><div class="unit">per 10g · 24K</div><div class="change up">▲ +0.30%</div></div>
+    <div class="gold-card"><div class="city">Chennai</div><div class="price">₹72,550</div><div class="unit">per 10g · 24K</div><div class="change down">▼ -0.05%</div></div>
+  </div>
+  <div class="chart-wrap">
+    <h4 style="font-family:var(--font-head);font-weight:700;margin-bottom:20px;">Gold Price Trend — 10 Years (₹/10g)</h4>
+    <canvas id="goldChart" height="80"></canvas>
+  </div>
+  <div class="two-col">
+    <div class="info-box"><h4>✅ Key Benefits</h4><ul>
+      <li>8–10% average annual returns over 10 years</li><li>Perfect inflation and currency hedge</li>
+      <li>SGBs earn 2.5% annual interest additionally</li><li>Zero-risk of total loss unlike stocks/crypto</li>
+      <li>High cultural and emotional value in India</li><li>Portfolio stabiliser during market crashes</li>
+    </ul></div>
+    <div class="info-box"><h4>📊 Gold Investment Options</h4><ul>
+      <li>Sovereign Gold Bonds (SGB) — Best for long term</li>
+      <li>Gold ETFs — Buy/sell like stocks on NSE/BSE</li>
+      <li>Digital Gold — Buy from ₹1 via apps</li>
+      <li>Gold Mutual Funds — Invests in Gold ETFs</li>
+      <li>Physical Gold — Jewellery, coins, bars</li>
+      <li>Gold Futures — For advanced traders only</li>
+    </ul></div>
+  </div>
+  <div class="sibling-nav">
+    <a href="crypto.html" class="sibling-btn">← Crypto</a>
+    <a href="real-estate.html" class="sibling-btn">Next: Real Estate →</a>
+    <a href="advisor.html" class="sibling-btn">🎯 Get Personalised Advice</a>
+  </div>
+</div></div>
+<footer><div class="footer-bottom"><p>© 2024 FutureFund Guide. For educational purposes only.</p><a href="index.html" style="color:var(--teal);text-decoration:none;font-size:0.85rem;">← Back to Home</a></div></footer>
+<script src="auth-mysql.js"></script><script src="nav.js"></script>
+<script>
+buildNav('gold');
+new Chart(document.getElementById('goldChart').getContext('2d'),{
+  type:'line',
+  data:{labels:['2014','2015','2016','2017','2018','2019','2020','2021','2022','2023','2024'],datasets:[{
+    label:'Gold ₹/10g',
+    data:[27400,26300,28430,29680,31420,35220,48660,47000,52400,63000,72500],
+    borderColor:'#f4c542',backgroundColor:'rgba(244,197,66,0.12)',tension:0.4,fill:true,borderWidth:2.5,pointRadius:4
+  }]},
+  options:{responsive:true,plugins:{legend:{labels:{color:'#7a8fa8',font:{family:'DM Sans',size:11}}}},scales:{x:{ticks:{color:'#4a607a'},grid:{color:'rgba(255,255,255,0.04)'}},y:{ticks:{color:'#4a607a',callback:v=>'₹'+Math.round(v/1000)+'K'},grid:{color:'rgba(255,255,255,0.04)'}}}}
+});
+</script>
+</body></html>

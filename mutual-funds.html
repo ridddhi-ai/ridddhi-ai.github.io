@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Mutual Funds — FutureFund Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root {
+  --navy:#0a1628;
+  --navy2:#0f2040;
+  --blue:#1a6bff;
+  --blue-light:#3d8bff;
+  --teal:#00d4aa;
+  --teal-dark:#00b894;
+  --gold:#f4c542;
+  --red:#ff4d6d;
+  --surface:#111e35;
+  --surface2:#162338;
+  --card:#1a2d4a;
+  --border:rgba(255,255,255,0.07);
+  --text:#e8edf5;
+  --text-muted:#7a8fa8;
+  --text-dim:#4a607a;
+  --font-head:'Syne',sans-serif;
+  --font-body:'DM Sans',sans-serif;
+  --radius:16px;
+  --radius-sm:8px;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html {
+  scroll-behavior:smooth;
+}
+
+body {
+  font-family:var(--font-body);
+  background:var(--navy);
+  color:var(--text);
+  line-height:1.7;
+  overflow-x:hidden;
+}
+
+::-webkit-scrollbar {
+  width:6px;
+}
+
+::-webkit-scrollbar-track {
+  background:var(--navy);
+}
+
+::-webkit-scrollbar-thumb {
+  background:var(--blue);
+  border-radius:3px;
+}
+
+nav {
+  position:fixed;
+  top:0;
+  left:0;
+  right:0;
+  z-index:1000;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 40px;
+  height:70px;
+  background:rgba(10,22,40,0.92);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+}
+
+.nav-logo {
+  font-family:var(--font-head);
+  font-size:1.35rem;
+  font-weight:800;
+  background:linear-gradient(135deg,var(--blue),var(--teal));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  text-decoration:none;
+}
+
+.nav-links {
+  display:flex;
+  align-items:center;
+  gap:4px;
+  list-style:none;
+}
+
+.nav-links a {
+  color:var(--text-muted);
+  text-decoration:none;
+  font-size:0.85rem;
+  font-weight:500;
+  padding:7px 13px;
+  border-radius:8px;
+  transition:all 0.25s;
+  white-space:nowrap;
+}
+
+.nav-links a:hover,.nav-links a.active {
+  color:var(--text);
+  background:rgba(26,107,255,0.15);
+}
+
+.nav-login {
+  background:linear-gradient(135deg,var(--blue),var(--teal-dark)) !important;
+  color:white !important;
+  padding:7px 18px !important;
+}
+
+.nav-user-chip {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  background:rgba(0,212,170,0.1);
+  border:1px solid rgba(0,212,170,0.2);
+  border-radius:100px;
+  padding:5px 14px;
+  font-size:0.84rem;
+}
+
+.nav-user-dot {
+  color:var(--teal);
+  font-size:0.6rem;
+}
+
+.nav-logout-btn {
+  background:none;
+  border:none;
+  color:var(--text-muted);
+  cursor:pointer;
+  font-size:0.78rem;
+  font-family:var(--font-body);
+  padding:0;
+  margin-left:4px;
+}
+
+.nav-logout-btn:hover {
+  color:var(--red);
+}
+
+.hamburger {
+  display:none;
+  flex-direction:column;
+  gap:5px;
+  cursor:pointer;
+  padding:5px;
+}
+
+.hamburger span {
+  width:24px;
+  height:2px;
+  background:var(--text);
+  border-radius:2px;
+}
+
+.mobile-menu {
+  display:none;
+  position:fixed;
+  top:70px;
+  left:0;
+  right:0;
+  z-index:999;
+  background:var(--navy2);
+  border-bottom:1px solid var(--border);
+  padding:20px;
+  flex-direction:column;
+  gap:4px;
+}
+
+.mobile-menu a {
+  display:block;
+  color:var(--text-muted);
+  text-decoration:none;
+  padding:10px 16px;
+  border-radius:8px;
+  font-size:0.9rem;
+}
+
+.mobile-menu.open {
+  display:flex;
+}
+
+.page-header {
+  padding:120px 40px 60px;
+  background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(0,212,170,0.12) 0%,transparent 70%),var(--navy);
+}
+
+.container {
+  max-width:1100px;
+  margin:0 auto;
+}
+
+.section-label {
+  font-size:0.78rem;
+  font-weight:600;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  color:var(--teal);
+  margin-bottom:12px;
+}
+
+.page-header h1 {
+  font-family:var(--font-head);
+  font-size:clamp(2rem,4vw,3.5rem);
+  font-weight:800;
+  margin-bottom:12px;
+}
+
+.page-header p {
+  color:var(--text-muted);
+  font-size:1rem;
+  max-width:600px;
+}
+
+.detail-section {
+  padding:60px 40px;
+}
+
+.two-col {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:32px;
+  margin-bottom:40px;
+}
+
+.info-box {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:28px;
+}
+
+.info-box h4 {
+  font-family:var(--font-head);
+  font-weight:700;
+  margin-bottom:12px;
+}
+
+.info-box ul {
+  list-style:none;
+}
+
+.info-box ul li {
+  font-size:0.87rem;
+  color:var(--text-muted);
+  padding:5px 0;
+  display:flex;
+  gap:8px;
+  border-bottom:1px solid rgba(255,255,255,0.04);
+}
+
+.info-box ul li:last-child {
+  border-bottom:none;
+}
+
+.info-box ul li::before {
+  content:'→';
+  color:var(--blue);
+  flex-shrink:0;
+}
+
+.chart-wrap {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:28px;
+  margin-bottom:32px;
+}
+
+.comp-table {
+  width:100%;
+  border-collapse:collapse;
+  font-size:0.85rem;
+}
+
+.comp-table th {
+  background:rgba(26,107,255,0.1);
+  padding:12px 16px;
+  text-align:left;
+  font-family:var(--font-head);
+  font-weight:600;
+  color:var(--text-muted);
+  border-bottom:1px solid var(--border);
+  font-size:0.78rem;
+  text-transform:uppercase;
+  letter-spacing:0.06em;
+}
+
+.comp-table td {
+  padding:12px 16px;
+  border-bottom:1px solid var(--border);
+  color:var(--text-muted);
+}
+
+.comp-table tr:hover td {
+  background:rgba(255,255,255,0.02);
+}
+
+.comp-table .highlight {
+  color:var(--text);
+  font-weight:600;
+}
+
+.sibling-nav {
+  display:flex;
+  gap:12px;
+  margin-top:40px;
+  flex-wrap:wrap;
+}
+
+.sibling-btn {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--radius-sm);
+  padding:10px 20px;
+  text-decoration:none;
+  color:var(--text-muted);
+  font-size:0.85rem;
+  transition:all 0.2s;
+}
+
+.sibling-btn:hover {
+  border-color:var(--blue);
+  color:var(--text);
+}
+
+footer {
+  background:var(--navy2);
+  border-top:1px solid var(--border);
+  padding:40px 40px 24px;
+}
+
+.footer-bottom {
+  border-top:1px solid var(--border);
+  padding-top:20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+
+.footer-bottom p {
+  color:var(--text-dim);
+  font-size:0.8rem;
+}
+
+@media(max-width:900px) {
+  nav {
+    padding:0 20px;
+  }
+
+  .nav-links {
+    display:none;
+  }
+
+  .hamburger {
+    display:flex;
+  }
+
+  .two-col {
+    grid-template-columns:1fr;
+  }
+
+  .detail-section {
+    padding:40px 24px;
+  }
+
+  .page-header {
+    padding:100px 24px 40px;
+  }
+}
+</style>
+</head>
+<body>
+<div id="nav-placeholder"></div>
+<div class="page-header"><div class="container">
+  <div class="section-label">Investment Type</div>
+  <h1>🏦 Mutual Funds</h1>
+  <p>Professionally managed pools of money investing in diversified portfolios. SEBI-regulated and ideal for first-time investors seeking diversification without stock-picking effort.</p>
+</div></div>
+<div class="detail-section"><div class="container">
+  <div class="two-col">
+    <div class="info-box"><h4>✅ Key Benefits</h4><ul>
+      <li>Professionally managed — no need to pick stocks</li><li>SIP from just ₹500/month — builds discipline</li>
+      <li>Diversified across 30–60 companies</li><li>ELSS funds offer tax deduction under 80C</li>
+      <li>Various risk profiles — liquid to small-cap</li><li>Strong regulatory oversight by SEBI</li>
+    </ul></div>
+    <div class="info-box"><h4>⚠️ Risks to Know</h4><ul>
+      <li>Returns not guaranteed — market-linked</li><li>Expense ratio reduces net returns</li>
+      <li>Exit load for early redemption</li><li>Fund manager dependency risk</li>
+      <li>Equity MFs volatile in short term</li><li>Too many funds can create over-diversification</li>
+    </ul></div>
+  </div>
+  <div class="chart-wrap">
+    <h4 style="font-family:var(--font-head);font-weight:700;margin-bottom:20px;">SIP Growth Simulation — ₹10,000/month over 20 years</h4>
+    <canvas id="mfChart" height="80"></canvas>
+  </div>
+  <div class="info-box"><h4>📊 Fund Type Comparison</h4>
+    <table class="comp-table" style="margin-top:16px;">
+      <thead><tr><th>Fund Type</th><th>Risk</th><th>Avg. Return</th><th>Best For</th><th>Lock-in</th></tr></thead>
+      <tbody>
+        <tr><td class="highlight">Large Cap</td><td>Medium</td><td class="highlight" style="color:var(--teal)">10–12%</td><td>Stability</td><td>None</td></tr>
+        <tr><td class="highlight">Mid Cap</td><td>High</td><td class="highlight" style="color:var(--teal)">13–16%</td><td>Growth</td><td>None</td></tr>
+        <tr><td class="highlight">Small Cap</td><td>Very High</td><td class="highlight" style="color:var(--gold)">15–20%</td><td>Aggressive</td><td>None</td></tr>
+        <tr><td class="highlight">ELSS</td><td>High</td><td class="highlight" style="color:var(--teal)">12–15%</td><td>Tax Saving</td><td>3 years</td></tr>
+        <tr><td class="highlight">Debt Fund</td><td>Low</td><td>6–8%</td><td>Stability</td><td>None</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="sibling-nav">
+    <a href="stocks.html" class="sibling-btn">← Stocks</a>
+    <a href="crypto.html" class="sibling-btn">Next: Crypto →</a>
+    <a href="advisor.html" class="sibling-btn">🎯 Get Personalised Advice</a>
+  </div>
+</div></div>
+<footer><div class="footer-bottom"><p>© 2024 FutureFund Guide. For educational purposes only.</p><a href="index.html" style="color:var(--teal);text-decoration:none;font-size:0.85rem;">← Back to Home</a></div></footer>
+<script src="auth-mysql.js"></script><script src="nav.js"></script>
+<script>
+buildNav('mutual-funds');
+(()=>{
+  const labels=['0','2','4','6','8','10','12','14','16','18','20'];
+  const sip=10000,r=0.13/12;
+  const fvs=labels.map(y=>{const n=y*12;return n===0?0:Math.round(sip*((Math.pow(1+r,n)-1)/r)*(1+r));});
+  const invested=labels.map(y=>sip*12*y);
+  new Chart(document.getElementById('mfChart').getContext('2d'),{
+    type:'line',
+    data:{labels:labels.map(y=>y+'yr'),datasets:[
+      {label:'Portfolio Value',data:fvs,borderColor:'#00d4aa',backgroundColor:'rgba(0,212,170,0.1)',tension:0.4,fill:true,borderWidth:2.5,pointRadius:4},
+      {label:'Amount Invested',data:invested,borderColor:'#4a607a',backgroundColor:'rgba(74,96,122,0.06)',tension:0,fill:true,borderWidth:1.5,borderDash:[5,3],pointRadius:2}
+    ]},
+    options:{responsive:true,plugins:{legend:{labels:{color:'#7a8fa8',font:{family:'DM Sans',size:11}}}},scales:{x:{ticks:{color:'#4a607a'},grid:{color:'rgba(255,255,255,0.04)'}},y:{ticks:{color:'#4a607a',callback:v=>'₹'+Math.round(v/1e5)+'L'},grid:{color:'rgba(255,255,255,0.04)'}}}}
+  });
+})();
+</script>
+</body></html>

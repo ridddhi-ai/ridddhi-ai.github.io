@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Cryptocurrency — FutureFund Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root {
+  --navy:#0a1628;
+  --navy2:#0f2040;
+  --blue:#1a6bff;
+  --blue-light:#3d8bff;
+  --teal:#00d4aa;
+  --teal-dark:#00b894;
+  --gold:#f4c542;
+  --red:#ff4d6d;
+  --surface:#111e35;
+  --surface2:#162338;
+  --card:#1a2d4a;
+  --border:rgba(255,255,255,0.07);
+  --text:#e8edf5;
+  --text-muted:#7a8fa8;
+  --text-dim:#4a607a;
+  --font-head:'Syne',sans-serif;
+  --font-body:'DM Sans',sans-serif;
+  --radius:16px;
+  --radius-sm:8px;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html {
+  scroll-behavior:smooth;
+}
+
+body {
+  font-family:var(--font-body);
+  background:var(--navy);
+  color:var(--text);
+  line-height:1.7;
+  overflow-x:hidden;
+}
+
+::-webkit-scrollbar {
+  width:6px;
+}
+
+::-webkit-scrollbar-track {
+  background:var(--navy);
+}
+
+::-webkit-scrollbar-thumb {
+  background:var(--blue);
+  border-radius:3px;
+}
+
+nav {
+  position:fixed;
+  top:0;
+  left:0;
+  right:0;
+  z-index:1000;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 40px;
+  height:70px;
+  background:rgba(10,22,40,0.92);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+}
+
+.nav-logo {
+  font-family:var(--font-head);
+  font-size:1.35rem;
+  font-weight:800;
+  background:linear-gradient(135deg,var(--blue),var(--teal));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  text-decoration:none;
+}
+
+.nav-links {
+  display:flex;
+  align-items:center;
+  gap:4px;
+  list-style:none;
+}
+
+.nav-links a {
+  color:var(--text-muted);
+  text-decoration:none;
+  font-size:0.85rem;
+  font-weight:500;
+  padding:7px 13px;
+  border-radius:8px;
+  transition:all 0.25s;
+  white-space:nowrap;
+}
+
+.nav-links a:hover,.nav-links a.active {
+  color:var(--text);
+  background:rgba(26,107,255,0.15);
+}
+
+.nav-login {
+  background:linear-gradient(135deg,var(--blue),var(--teal-dark)) !important;
+  color:white !important;
+  padding:7px 18px !important;
+}
+
+.nav-user-chip {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  background:rgba(0,212,170,0.1);
+  border:1px solid rgba(0,212,170,0.2);
+  border-radius:100px;
+  padding:5px 14px;
+  font-size:0.84rem;
+}
+
+.nav-user-dot {
+  color:var(--teal);
+  font-size:0.6rem;
+}
+
+.nav-logout-btn {
+  background:none;
+  border:none;
+  color:var(--text-muted);
+  cursor:pointer;
+  font-size:0.78rem;
+  font-family:var(--font-body);
+  padding:0;
+  margin-left:4px;
+}
+
+.nav-logout-btn:hover {
+  color:var(--red);
+}
+
+.hamburger {
+  display:none;
+  flex-direction:column;
+  gap:5px;
+  cursor:pointer;
+  padding:5px;
+}
+
+.hamburger span {
+  width:24px;
+  height:2px;
+  background:var(--text);
+  border-radius:2px;
+}
+
+.mobile-menu {
+  display:none;
+  position:fixed;
+  top:70px;
+  left:0;
+  right:0;
+  z-index:999;
+  background:var(--navy2);
+  border-bottom:1px solid var(--border);
+  padding:20px;
+  flex-direction:column;
+  gap:4px;
+}
+
+.mobile-menu a {
+  display:block;
+  color:var(--text-muted);
+  text-decoration:none;
+  padding:10px 16px;
+  border-radius:8px;
+  font-size:0.9rem;
+}
+
+.mobile-menu.open {
+  display:flex;
+}
+
+.page-header {
+  padding:120px 40px 60px;
+  background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(244,197,66,0.1) 0%,transparent 70%),var(--navy);
+}
+
+.container {
+  max-width:1100px;
+  margin:0 auto;
+}
+
+.section-label {
+  font-size:0.78rem;
+  font-weight:600;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:12px;
+}
+
+.page-header h1 {
+  font-family:var(--font-head);
+  font-size:clamp(2rem,4vw,3.5rem);
+  font-weight:800;
+  margin-bottom:12px;
+}
+
+.page-header p {
+  color:var(--text-muted);
+  font-size:1rem;
+  max-width:600px;
+}
+
+.detail-section {
+  padding:60px 40px;
+}
+
+.two-col {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:32px;
+  margin-bottom:40px;
+}
+
+.info-box {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:28px;
+}
+
+.info-box h4 {
+  font-family:var(--font-head);
+  font-weight:700;
+  margin-bottom:12px;
+}
+
+.info-box ul {
+  list-style:none;
+}
+
+.info-box ul li {
+  font-size:0.87rem;
+  color:var(--text-muted);
+  padding:5px 0;
+  display:flex;
+  gap:8px;
+  border-bottom:1px solid rgba(255,255,255,0.04);
+}
+
+.info-box ul li:last-child {
+  border-bottom:none;
+}
+
+.info-box ul li::before {
+  content:'→';
+  color:var(--gold);
+  flex-shrink:0;
+}
+
+.chart-wrap {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:28px;
+  margin-bottom:32px;
+}
+
+.comp-table {
+  width:100%;
+  border-collapse:collapse;
+  font-size:0.85rem;
+}
+
+.comp-table th {
+  background:rgba(244,197,66,0.08);
+  padding:12px 16px;
+  text-align:left;
+  font-family:var(--font-head);
+  font-weight:600;
+  color:var(--text-muted);
+  border-bottom:1px solid var(--border);
+  font-size:0.78rem;
+  text-transform:uppercase;
+  letter-spacing:0.06em;
+}
+
+.comp-table td {
+  padding:12px 16px;
+  border-bottom:1px solid var(--border);
+  color:var(--text-muted);
+}
+
+.comp-table tr:hover td {
+  background:rgba(255,255,255,0.02);
+}
+
+.comp-table .highlight {
+  color:var(--text);
+  font-weight:600;
+}
+
+.sibling-nav {
+  display:flex;
+  gap:12px;
+  margin-top:40px;
+  flex-wrap:wrap;
+}
+
+.sibling-btn {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--radius-sm);
+  padding:10px 20px;
+  text-decoration:none;
+  color:var(--text-muted);
+  font-size:0.85rem;
+  transition:all 0.2s;
+}
+
+.sibling-btn:hover {
+  border-color:var(--blue);
+  color:var(--text);
+}
+
+footer {
+  background:var(--navy2);
+  border-top:1px solid var(--border);
+  padding:40px 40px 24px;
+}
+
+.footer-bottom {
+  border-top:1px solid var(--border);
+  padding-top:20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+
+.footer-bottom p {
+  color:var(--text-dim);
+  font-size:0.8rem;
+}
+
+@media(max-width:900px) {
+  nav {
+    padding:0 20px;
+  }
+
+  .nav-links {
+    display:none;
+  }
+
+  .hamburger {
+    display:flex;
+  }
+
+  .two-col {
+    grid-template-columns:1fr;
+  }
+
+  .detail-section {
+    padding:40px 24px;
+  }
+
+  .page-header {
+    padding:100px 24px 40px;
+  }
+}
+</style>
+</head>
+<body>
+<div id="nav-placeholder"></div>
+<div class="page-header"><div class="container">
+  <div class="section-label">Investment Type</div>
+  <h1>₿ Cryptocurrency</h1>
+  <p>Digital assets built on blockchain technology. High-risk, high-reward — Bitcoin and Ethereum have created extraordinary wealth, but also significant losses. Recommended allocation: 3–5% of portfolio.</p>
+</div></div>
+<div class="detail-section"><div class="container">
+  <div class="two-col">
+    <div class="info-box"><h4>✅ Key Benefits</h4><ul>
+      <li>Massive upside potential (100x gains possible)</li><li>24/7 global market — always liquid</li>
+      <li>Hedge against fiat currency inflation</li><li>Decentralised — no government control</li>
+      <li>DeFi earning opportunities (staking, yield)</li><li>Low correlation with traditional assets</li>
+    </ul></div>
+    <div class="info-box"><h4>⚠️ Risks to Know</h4><ul>
+      <li>Extreme volatility — can drop 80%+ in bear markets</li><li>Regulatory uncertainty in India (30% tax + 1% TDS)</li>
+      <li>No intrinsic value backed by earnings</li><li>Security risks — hacks and scams common</li>
+      <li>No consumer protection if exchange fails</li><li>Highly speculative — not for risk-averse investors</li>
+    </ul></div>
+  </div>
+  <div class="chart-wrap">
+    <h4 style="font-family:var(--font-head);font-weight:700;margin-bottom:20px;">Bitcoin Price Trend (2019–2024, USD)</h4>
+    <canvas id="cryptoChart" height="80"></canvas>
+  </div>
+  <div class="info-box"><h4>📊 Top Cryptocurrencies</h4>
+    <table class="comp-table" style="margin-top:16px;">
+      <thead><tr><th>Crypto</th><th>Symbol</th><th>Market Cap</th><th>Use Case</th><th>Risk</th></tr></thead>
+      <tbody>
+        <tr><td class="highlight">Bitcoin</td><td>BTC</td><td>#1</td><td>Store of value</td><td style="color:var(--red)">Very High</td></tr>
+        <tr><td class="highlight">Ethereum</td><td>ETH</td><td>#2</td><td>Smart contracts</td><td style="color:var(--red)">Very High</td></tr>
+        <tr><td class="highlight">BNB</td><td>BNB</td><td>#3</td><td>Exchange token</td><td style="color:var(--red)">Very High</td></tr>
+        <tr><td class="highlight">Solana</td><td>SOL</td><td>#5</td><td>Fast transactions</td><td style="color:var(--red)">Extreme</td></tr>
+        <tr><td class="highlight">USDT</td><td>USDT</td><td>#3</td><td>Stable coin</td><td style="color:var(--teal)">Low</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="sibling-nav">
+    <a href="mutual-funds.html" class="sibling-btn">← Mutual Funds</a>
+    <a href="gold.html" class="sibling-btn">Next: Gold →</a>
+    <a href="advisor.html" class="sibling-btn">🎯 Get Personalised Advice</a>
+  </div>
+</div></div>
+<footer><div class="footer-bottom"><p>© 2024 FutureFund Guide. For educational purposes only.</p><a href="index.html" style="color:var(--teal);text-decoration:none;font-size:0.85rem;">← Back to Home</a></div></footer>
+<script src="auth-mysql.js"></script><script src="nav.js"></script>
+<script>
+buildNav('crypto');
+new Chart(document.getElementById('cryptoChart').getContext('2d'),{
+  type:'line',
+  data:{labels:['2019','2020','2021 Q1','2021 Q3','2022','2023','2024 Q1'],datasets:[
+    {label:'Bitcoin (USD)',data:[7200,29000,58000,69000,16500,42000,71000],borderColor:'#f4c542',backgroundColor:'rgba(244,197,66,0.1)',tension:0.4,fill:true,borderWidth:2.5,pointRadius:4},
+    {label:'Ethereum (USD)',data:[130,730,2000,4800,1200,2300,3500],borderColor:'#1a6bff',backgroundColor:'rgba(26,107,255,0.05)',tension:0.4,fill:false,borderWidth:2,pointRadius:4}
+  ]},
+  options:{responsive:true,plugins:{legend:{labels:{color:'#7a8fa8',font:{family:'DM Sans',size:11}}}},scales:{x:{ticks:{color:'#4a607a'},grid:{color:'rgba(255,255,255,0.04)'}},y:{ticks:{color:'#4a607a'},grid:{color:'rgba(255,255,255,0.04)'}}}}
+});
+</script>
+</body></html>

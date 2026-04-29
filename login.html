@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Login — FutureFund Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --navy:#0a1628;
+  --navy2:#0f2040;
+  --blue:#1a6bff;
+  --blue-light:#3d8bff;
+  --teal:#00d4aa;
+  --teal-dark:#00b894;
+  --gold:#f4c542;
+  --red:#ff4d6d;
+  --surface:#111e35;
+  --surface2:#162338;
+  --card:#1a2d4a;
+  --border:rgba(255,255,255,0.07);
+  --text:#e8edf5;
+  --text-muted:#7a8fa8;
+  --font-head:'Syne',sans-serif;
+  --font-body:'DM Sans',sans-serif;
+  --radius:16px;
+  --radius-sm:8px;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body {
+  font-family:var(--font-body);
+  background:var(--navy);
+  color:var(--text);
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+}
+
+/* Animated background */
+.bg-anim {
+  position:fixed;
+  inset:0;
+  z-index:0;
+  overflow:hidden;
+  pointer-events:none;
+}
+
+.bg-anim::before {
+  content:'';
+  position:absolute;
+  width:800px;
+  height:800px;
+  background:radial-gradient(circle,rgba(26,107,255,0.12) 0%,transparent 70%);
+  top:-200px;
+  left:-200px;
+  animation:float1 8s ease-in-out infinite;
+}
+
+.bg-anim::after {
+  content:'';
+  position:absolute;
+  width:600px;
+  height:600px;
+  background:radial-gradient(circle,rgba(0,212,170,0.09) 0%,transparent 70%);
+  bottom:-100px;
+  right:-100px;
+  animation:float2 10s ease-in-out infinite;
+}
+
+@keyframes float1 {
+  0%,100% {
+    transform:translate(0,0);
+  }
+
+  50% {
+    transform:translate(60px,40px);
+  }
+}
+
+@keyframes float2 {
+  0%,100% {
+    transform:translate(0,0);
+  }
+
+  50% {
+    transform:translate(-40px,-30px);
+  }
+}
+
+/* Nav */
+nav {
+  position:relative;
+  z-index:10;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 40px;
+  height:70px;
+  background:rgba(10,22,40,0.85);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+}
+
+.nav-logo {
+  font-family:var(--font-head);
+  font-size:1.35rem;
+  font-weight:800;
+  background:linear-gradient(135deg,var(--blue),var(--teal));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  text-decoration:none;
+}
+
+.nav-back {
+  color:var(--text-muted);
+  text-decoration:none;
+  font-size:0.85rem;
+  display:flex;
+  align-items:center;
+  gap:6px;
+  transition:color 0.2s;
+}
+
+.nav-back:hover {
+  color:var(--teal);
+}
+
+/* Main */
+main {
+  flex:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:60px 24px;
+  position:relative;
+  z-index:1;
+}
+
+.auth-card {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:24px;
+  padding:48px;
+  width:100%;
+  max-width:460px;
+  position:relative;
+  overflow:hidden;
+  animation:cardIn 0.5s cubic-bezier(0.34,1.3,0.64,1) both;
+}
+
+@keyframes cardIn {
+  from {
+    opacity:0;
+    transform:translateY(30px) scale(0.96);
+  }
+
+  to {
+    opacity:1;
+    transform:none;
+  }
+}
+
+.auth-card::before {
+  content:'';
+  position:absolute;
+  top:0;
+  left:0;
+  right:0;
+  height:3px;
+  background:linear-gradient(90deg,var(--blue),var(--teal));
+}
+
+/* Tabs */
+.auth-tabs {
+  display:flex;
+  gap:0;
+  margin-bottom:36px;
+  background:var(--surface2);
+  border-radius:12px;
+  padding:4px;
+}
+
+.auth-tab {
+  flex:1;
+  text-align:center;
+  padding:10px;
+  border-radius:9px;
+  font-size:0.88rem;
+  font-weight:600;
+  cursor:pointer;
+  transition:all 0.25s;
+  color:var(--text-muted);
+}
+
+.auth-tab.active {
+  background:var(--blue);
+  color:#fff;
+  box-shadow:0 4px 16px rgba(26,107,255,0.4);
+}
+
+.auth-title {
+  font-family:var(--font-head);
+  font-size:1.6rem;
+  font-weight:800;
+  margin-bottom:6px;
+}
+
+.auth-sub {
+  color:var(--text-muted);
+  font-size:0.88rem;
+  margin-bottom:28px;
+}
+
+/* Form */
+.form-group {
+  margin-bottom:18px;
+}
+
+.form-group label {
+  display:block;
+  font-size:0.82rem;
+  font-weight:500;
+  color:var(--text-muted);
+  margin-bottom:7px;
+}
+
+.form-group input {
+  width:100%;
+  background:var(--surface2);
+  border:1px solid var(--border);
+  border-radius:var(--radius-sm);
+  padding:13px 16px;
+  color:var(--text);
+  font-size:0.9rem;
+  font-family:var(--font-body);
+  outline:none;
+  transition:border-color 0.2s,box-shadow 0.2s;
+}
+
+.form-group input:focus {
+  border-color:var(--blue);
+  box-shadow:0 0 0 3px rgba(26,107,255,0.12);
+}
+
+.form-group input::placeholder {
+  color:var(--text-dim);
+}
+
+.btn-auth {
+  width:100%;
+  background:linear-gradient(135deg,var(--blue),var(--teal-dark));
+  color:#fff;
+  padding:15px;
+  border:none;
+  border-radius:12px;
+  font-size:0.95rem;
+  font-weight:700;
+  font-family:var(--font-head);
+  cursor:pointer;
+  transition:transform 0.2s,box-shadow 0.2s;
+  margin-top:8px;
+  letter-spacing:0.02em;
+}
+
+.btn-auth:hover {
+  transform:translateY(-2px);
+  box-shadow:0 10px 30px rgba(26,107,255,0.4);
+}
+
+.btn-auth:active {
+  transform:translateY(0);
+}
+
+.demo-hint {
+  margin-top:20px;
+  padding:14px;
+  background:rgba(0,212,170,0.07);
+  border:1px solid rgba(0,212,170,0.2);
+  border-radius:10px;
+  font-size:0.8rem;
+  color:var(--text-muted);
+  text-align:center;
+}
+
+.demo-hint strong {
+  color:var(--teal);
+}
+
+.error-msg {
+  background:rgba(255,77,109,0.1);
+  border:1px solid rgba(255,77,109,0.25);
+  color:#ff6b88;
+  padding:12px 16px;
+  border-radius:10px;
+  font-size:0.84rem;
+  margin-bottom:16px;
+  display:none;
+}
+
+.success-msg {
+  background:rgba(0,212,170,0.1);
+  border:1px solid rgba(0,212,170,0.25);
+  color:var(--teal);
+  padding:12px 16px;
+  border-radius:10px;
+  font-size:0.84rem;
+  margin-bottom:16px;
+  display:none;
+}
+
+/* Features strip */
+.features {
+  display:flex;
+  gap:16px;
+  margin-top:28px;
+  flex-wrap:wrap;
+}
+
+.feat {
+  flex:1;
+  min-width:100px;
+  background:var(--surface2);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:12px;
+  text-align:center;
+}
+
+.feat-icon {
+  font-size:1.3rem;
+  margin-bottom:4px;
+}
+
+.feat-label {
+  font-size:0.72rem;
+  color:var(--text-muted);
+}
+
+@media(max-width:520px) {
+  .auth-card {
+    padding:32px 24px;
+  }
+
+  nav {
+    padding:0 20px;
+  }
+}
+</style>
+</head>
+<body>
+<div class="bg-anim"></div>
+
+<nav>
+  <a href="index.html" class="nav-logo">FutureFund Guide</a>
+  <a href="index.html" class="nav-back">← Back to Home</a>
+</nav>
+
+<main>
+  <div class="auth-card">
+    <div class="auth-tabs">
+      <div class="auth-tab active" onclick="switchTab('login')" id="tab-login">Sign In</div>
+      <div class="auth-tab" onclick="switchTab('register')" id="tab-register">Create Account</div>
+    </div>
+
+    <!-- LOGIN FORM -->
+    <div id="form-login">
+      <div class="auth-title">Welcome back 👋</div>
+      <div class="auth-sub">Sign in to access calculators and personalised advice.</div>
+      <div class="error-msg" id="login-error"></div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" id="login-email" placeholder="you@example.com"/>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="login-password" placeholder="Enter your password"/>
+      </div>
+      <button class="btn-auth" onclick="doLogin()">Sign In →</button>
+      <div class="demo-hint">
+        🧪 Try demo: <strong>demo@ffg.com</strong> / <strong>demo1234</strong>
+      </div>
+    </div>
+
+    <!-- REGISTER FORM -->
+    <div id="form-register" style="display:none;">
+      <div class="auth-title">Get started free 🚀</div>
+      <div class="auth-sub">Create your account to unlock all features.</div>
+      <div class="error-msg" id="reg-error"></div>
+      <div class="success-msg" id="reg-success"></div>
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" id="reg-name" placeholder="Your name"/>
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" id="reg-email" placeholder="you@example.com"/>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="reg-password" placeholder="Minimum 6 characters"/>
+      </div>
+      <button class="btn-auth" onclick="doRegister()">Create Account →</button>
+    </div>
+
+    <div class="features">
+      <div class="feat"><div class="feat-icon">🧮</div><div class="feat-label">FD Calculator</div></div>
+      <div class="feat"><div class="feat-icon">📊</div><div class="feat-label">Advisor Tool</div></div>
+      <div class="feat"><div class="feat-icon">📈</div><div class="feat-label">Market Data</div></div>
+      <div class="feat"><div class="feat-icon">🔒</div><div class="feat-label">Secure</div></div>
+    </div>
+  </div>
+</main>
+
+<script src="auth-mysql.js"></script>
+<script>
+// If already logged in, redirect
+if (FFG_AUTH.isLoggedIn()) {
+  const intended = sessionStorage.getItem('ffg_intended') || 'index.html';
+  sessionStorage.removeItem('ffg_intended');
+  window.location.href = intended;
+}
+
+function switchTab(tab) {
+  document.getElementById('form-login').style.display = tab === 'login' ? '' : 'none';
+  document.getElementById('form-register').style.display = tab === 'register' ? '' : 'none';
+  document.getElementById('tab-login').className = 'auth-tab' + (tab === 'login' ? ' active' : '');
+  document.getElementById('tab-register').className = 'auth-tab' + (tab === 'register' ? ' active' : '');
+}
+
+function showError(id, msg) {
+  const el = document.getElementById(id);
+  el.textContent = msg; el.style.display = 'block';
+  setTimeout(() => el.style.display = 'none', 4000);
+}
+
+// Enter key support
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter') {
+    const form = document.getElementById('form-login').style.display !== 'none' ? 'login' : 'register';
+    form === 'login' ? doLogin() : doRegister();
+  }
+});
+</script>
+<script src="login-mysql.js"></script>
+</body>
+</html>

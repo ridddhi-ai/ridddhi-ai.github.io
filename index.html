@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>FutureFund Guide – Plan Today, Grow Tomorrow</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root {
+  --navy:#0a1628;
+  --navy2:#0f2040;
+  --blue:#1a6bff;
+  --blue-light:#3d8bff;
+  --teal:#00d4aa;
+  --teal-dark:#00b894;
+  --gold:#f4c542;
+  --red:#ff4d6d;
+  --surface:#111e35;
+  --surface2:#162338;
+  --card:#1a2d4a;
+  --border:rgba(255,255,255,0.07);
+  --text:#e8edf5;
+  --text-muted:#7a8fa8;
+  --text-dim:#4a607a;
+  --font-head:'Syne',sans-serif;
+  --font-body:'DM Sans',sans-serif;
+  --radius:16px;
+  --radius-sm:8px;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html {
+  scroll-behavior:smooth;
+}
+
+body {
+  font-family:var(--font-body);
+  background:var(--navy);
+  color:var(--text);
+  line-height:1.7;
+  overflow-x:hidden;
+}
+
+::-webkit-scrollbar {
+  width:6px;
+}
+
+::-webkit-scrollbar-track {
+  background:var(--navy);
+}
+
+::-webkit-scrollbar-thumb {
+  background:var(--blue);
+  border-radius:3px;
+}
+
+/* NAV */
+nav {
+  position:fixed;
+  top:0;
+  left:0;
+  right:0;
+  z-index:1000;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 40px;
+  height:70px;
+  background:rgba(10,22,40,0.92);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+}
+
+.nav-logo {
+  font-family:var(--font-head);
+  font-size:1.35rem;
+  font-weight:800;
+  background:linear-gradient(135deg,var(--blue),var(--teal));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  cursor:pointer;
+  text-decoration:none;
+}
+
+.nav-links {
+  display:flex;
+  align-items:center;
+  gap:4px;
+  list-style:none;
+  flex-wrap:wrap;
+}
+
+.nav-links a {
+  color:var(--text-muted);
+  text-decoration:none;
+  font-size:0.85rem;
+  font-weight:500;
+  padding:7px 13px;
+  border-radius:8px;
+  transition:all 0.25s;
+  white-space:nowrap;
+}
+
+.nav-links a:hover,.nav-links a.active {
+  color:var(--text);
+  background:rgba(26,107,255,0.15);
+}
+
+.nav-login {
+  background:linear-gradient(135deg,var(--blue),var(--teal-dark)) !important;
+  color:white !important;
+  padding:7px 18px !important;
+}
+
+.nav-user-chip {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  background:rgba(0,212,170,0.1);
+  border:1px solid rgba(0,212,170,0.2);
+  border-radius:100px;
+  padding:5px 14px;
+  font-size:0.84rem;
+}
+
+.nav-user-dot {
+  color:var(--teal);
+  font-size:0.6rem;
+}
+
+.nav-logout-btn {
+  background:none;
+  border:none;
+  color:var(--text-muted);
+  cursor:pointer;
+  font-size:0.78rem;
+  font-family:var(--font-body);
+  padding:0;
+  margin-left:4px;
+  transition:color 0.2s;
+}
+
+.nav-logout-btn:hover {
+  color:var(--red);
+}
+
+.hamburger {
+  display:none;
+  flex-direction:column;
+  gap:5px;
+  cursor:pointer;
+  padding:5px;
+}
+
+.hamburger span {
+  width:24px;
+  height:2px;
+  background:var(--text);
+  border-radius:2px;
+  transition:0.3s;
+}
+
+.mobile-menu {
+  display:none;
+  position:fixed;
+  top:70px;
+  left:0;
+  right:0;
+  z-index:999;
+  background:var(--navy2);
+  border-bottom:1px solid var(--border);
+  padding:20px;
+  flex-direction:column;
+  gap:4px;
+}
+
+.mobile-menu a {
+  display:block;
+  color:var(--text-muted);
+  text-decoration:none;
+  padding:10px 16px;
+  border-radius:8px;
+  font-size:0.9rem;
+  transition:all 0.2s;
+}
+
+.mobile-menu a:hover {
+  background:rgba(26,107,255,0.12);
+  color:var(--text);
+}
+
+.mobile-menu.open {
+  display:flex;
+}
+
+/* HERO */
+.hero {
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:100px 40px 60px;
+  text-align:center;
+  background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(26,107,255,0.12) 0%,transparent 70%),radial-gradient(ellipse 60% 40% at 80% 80%,rgba(0,212,170,0.08) 0%,transparent 60%),var(--navy);
+  position:relative;
+  overflow:hidden;
+}
+
+.hero::before {
+  content:'';
+  position:absolute;
+  top:0;
+  left:0;
+  right:0;
+  bottom:0;
+  background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%231a6bff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  pointer-events:none;
+}
+
+.hero-badge {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:rgba(0,212,170,0.1);
+  border:1px solid rgba(0,212,170,0.25);
+  color:var(--teal);
+  padding:6px 16px;
+  border-radius:100px;
+  font-size:0.8rem;
+  font-weight:500;
+  margin-bottom:24px;
+  animation:fadeUp 0.6s ease both;
+}
+
+.hero h1 {
+  font-family:var(--font-head);
+  font-size:clamp(2.8rem,6vw,5.5rem);
+  font-weight:800;
+  line-height:1.08;
+  margin-bottom:20px;
+  letter-spacing:-0.02em;
+  animation:fadeUp 0.7s ease 0.1s both;
+}
+
+.hero h1 span {
+  background:linear-gradient(135deg,var(--blue-light),var(--teal));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+
+.hero-sub {
+  font-size:1.1rem;
+  color:var(--text-muted);
+  max-width:560px;
+  margin:0 auto 36px;
+  font-weight:300;
+  animation:fadeUp 0.7s ease 0.2s both;
+}
+
+.hero-btns {
+  display:flex;
+  gap:14px;
+  justify-content:center;
+  flex-wrap:wrap;
+  animation:fadeUp 0.7s ease 0.3s both;
+}
+
+.btn-primary {
+  background:linear-gradient(135deg,var(--blue),var(--teal-dark));
+  color:#fff;
+  padding:14px 32px;
+  border-radius:100px;
+  font-weight:600;
+  text-decoration:none;
+  border:none;
+  cursor:pointer;
+  font-size:0.95rem;
+  transition:transform 0.2s,box-shadow 0.2s;
+  display:inline-block;
+}
+
+.btn-primary:hover {
+  transform:translateY(-2px);
+  box-shadow:0 8px 30px rgba(26,107,255,0.4);
+}
+
+.btn-outline {
+  background:transparent;
+  color:var(--text);
+  padding:14px 32px;
+  border-radius:100px;
+  font-weight:600;
+  text-decoration:none;
+  border:1px solid var(--border);
+  cursor:pointer;
+  font-size:0.95rem;
+  transition:all 0.2s;
+  display:inline-block;
+}
+
+.btn-outline:hover {
+  border-color:var(--blue);
+  background:rgba(26,107,255,0.08);
+}
+
+.hero-stats {
+  display:flex;
+  gap:48px;
+  justify-content:center;
+  flex-wrap:wrap;
+  margin-top:60px;
+  animation:fadeUp 0.7s ease 0.4s both;
+}
+
+.stat {
+  text-align:center;
+}
+
+.stat-num {
+  font-family:var(--font-head);
+  font-size:2rem;
+  font-weight:800;
+  background:linear-gradient(135deg,var(--blue-light),var(--teal));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+
+.stat-label {
+  color:var(--text-muted);
+  font-size:0.82rem;
+}
+
+/* Market section */
+.market-section {
+  background:var(--surface);
+  padding:60px 40px;
+}
+
+.section-label {
+  font-size:0.78rem;
+  font-weight:600;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  color:var(--teal);
+  margin-bottom:12px;
+}
+
+.section-title {
+  font-family:var(--font-head);
+  font-size:clamp(1.8rem,3vw,2.8rem);
+  font-weight:700;
+  margin-bottom:12px;
+  letter-spacing:-0.01em;
+}
+
+.section-desc {
+  color:var(--text-muted);
+  max-width:560px;
+  margin-bottom:48px;
+  font-size:0.95rem;
+}
+
+.chart-card {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:28px;
+  position:relative;
+  overflow:hidden;
+}
+
+.chart-card::before {
+  content:'';
+  position:absolute;
+  top:0;
+  left:0;
+  right:0;
+  height:2px;
+  background:linear-gradient(90deg,var(--blue),var(--teal));
+}
+
+.chart-header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:24px;
+  flex-wrap:wrap;
+  gap:12px;
+}
+
+.chart-title {
+  font-family:var(--font-head);
+  font-size:1rem;
+  font-weight:700;
+}
+
+.chart-pills {
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
+}
+
+.pill {
+  padding:4px 12px;
+  border-radius:100px;
+  font-size:0.75rem;
+  font-weight:500;
+  cursor:pointer;
+  border:1px solid var(--border);
+  color:var(--text-muted);
+  transition:all 0.2s;
+}
+
+.pill.active,.pill:hover {
+  background:var(--blue);
+  border-color:var(--blue);
+  color:#fff;
+}
+
+.container {
+  max-width:1200px;
+  margin:0 auto;
+}
+
+/* Investment grid */
+.inv-section {
+  padding:80px 40px;
+  background:var(--navy);
+}
+
+.inv-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+  margin-bottom:48px;
+}
+
+.inv-card {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:28px;
+  transition:transform 0.3s,box-shadow 0.3s;
+  cursor:pointer;
+  position:relative;
+  overflow:hidden;
+  text-decoration:none;
+  color:inherit;
+  display:block;
+}
+
+.inv-card::before {
+  content:'';
+  position:absolute;
+  top:0;
+  left:0;
+  right:0;
+  height:3px;
+  background:linear-gradient(90deg,var(--blue),var(--teal));
+  transform:scaleX(0);
+  transform-origin:left;
+  transition:transform 0.3s;
+}
+
+.inv-card:hover {
+  transform:translateY(-4px);
+  box-shadow:0 20px 50px rgba(0,0,0,0.3);
+}
+
+.inv-card:hover::before {
+  transform:scaleX(1);
+}
+
+.inv-icon {
+  width:52px;
+  height:52px;
+  border-radius:14px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:1.5rem;
+  margin-bottom:16px;
+}
+
+.inv-card h3 {
+  font-family:var(--font-head);
+  font-size:1.15rem;
+  font-weight:700;
+  margin-bottom:8px;
+}
+
+.inv-card p {
+  color:var(--text-muted);
+  font-size:0.85rem;
+  margin-bottom:16px;
+}
+
+.benefits {
+  list-style:none;
+  margin-bottom:16px;
+}
+
+.benefits li {
+  font-size:0.82rem;
+  color:var(--text-muted);
+  padding:3px 0;
+  display:flex;
+  gap:8px;
+  align-items:flex-start;
+}
+
+.benefits li::before {
+  content:'✓';
+  color:var(--teal);
+  font-weight:700;
+  flex-shrink:0;
+}
+
+.risk-bar {
+  margin-top:12px;
+}
+
+.risk-label-row {
+  display:flex;
+  justify-content:space-between;
+  font-size:0.75rem;
+  color:var(--text-muted);
+  margin-bottom:6px;
+}
+
+.risk-track {
+  height:5px;
+  background:rgba(255,255,255,0.08);
+  border-radius:3px;
+  overflow:hidden;
+}
+
+.risk-fill {
+  height:100%;
+  border-radius:3px;
+  transition:width 0.8s ease;
+}
+
+.risk-low {
+  background:var(--teal);
+  width:33%;
+}
+
+.risk-med {
+  background:var(--gold);
+  width:60%;
+}
+
+.risk-high {
+  background:var(--red);
+  width:90%;
+}
+
+/* Blog */
+.blog-section {
+  padding:80px 40px;
+  background:var(--surface);
+}
+
+.blog-cards {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:28px;
+  max-width:900px;
+  margin:0 auto;
+}
+
+.blog-card {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  overflow:hidden;
+  transition:transform 0.3s,box-shadow 0.3s;
+}
+
+.blog-card:hover {
+  transform:translateY(-4px);
+  box-shadow:0 20px 50px rgba(0,0,0,0.3);
+}
+
+.blog-img {
+  width:100%;
+  height:200px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:5rem;
+  background:linear-gradient(135deg,rgba(26,107,255,0.3),rgba(0,212,170,0.2));
+}
+
+.blog-body {
+  padding:28px;
+}
+
+.blog-tag {
+  display:inline-block;
+  background:rgba(26,107,255,0.15);
+  border:1px solid rgba(26,107,255,0.25);
+  color:var(--blue-light);
+  font-size:0.72rem;
+  font-weight:600;
+  padding:3px 10px;
+  border-radius:100px;
+  letter-spacing:0.06em;
+  text-transform:uppercase;
+  margin-bottom:12px;
+}
+
+.blog-card h3 {
+  font-family:var(--font-head);
+  font-size:1.15rem;
+  font-weight:700;
+  margin-bottom:8px;
+}
+
+.blog-card p {
+  color:var(--text-muted);
+  font-size:0.85rem;
+  margin-bottom:16px;
+}
+
+.blog-card blockquote {
+  border-left:3px solid var(--teal);
+  padding-left:14px;
+  font-style:italic;
+  color:var(--text-muted);
+  font-size:0.84rem;
+}
+
+/* Footer */
+footer {
+  background:var(--navy2);
+  border-top:1px solid var(--border);
+  padding:60px 40px 30px;
+}
+
+.footer-grid {
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:40px;
+  margin-bottom:40px;
+}
+
+.footer-brand .nav-logo {
+  font-size:1.2rem;
+  display:block;
+  margin-bottom:12px;
+}
+
+.footer-brand p {
+  color:var(--text-muted);
+  font-size:0.85rem;
+  max-width:260px;
+}
+
+.footer-col h5 {
+  font-family:var(--font-head);
+  font-weight:700;
+  font-size:0.9rem;
+  margin-bottom:16px;
+}
+
+.footer-col ul {
+  list-style:none;
+}
+
+.footer-col ul li {
+  margin-bottom:8px;
+}
+
+.footer-col ul li a {
+  color:var(--text-muted);
+  text-decoration:none;
+  font-size:0.84rem;
+  transition:color 0.2s;
+}
+
+.footer-col ul li a:hover {
+  color:var(--teal);
+}
+
+.footer-bottom {
+  border-top:1px solid var(--border);
+  padding-top:24px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+
+.footer-bottom p {
+  color:var(--text-dim);
+  font-size:0.8rem;
+}
+
+/* Locked overlay */
+.lock-banner {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+  background:rgba(10,22,40,0.85);
+  backdrop-filter:blur(8px);
+  border:1px solid rgba(26,107,255,0.25);
+  border-radius:var(--radius);
+  padding:24px 28px;
+  cursor:pointer;
+  transition:all 0.2s;
+  text-decoration:none;
+  color:inherit;
+}
+
+.lock-banner:hover {
+  border-color:var(--blue);
+  background:rgba(26,107,255,0.08);
+}
+
+@keyframes fadeUp {
+  from {
+    opacity:0;
+    transform:translateY(24px);
+  }
+
+  to {
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+.fade-in {
+  opacity:0;
+  transform:translateY(20px);
+  transition:opacity 0.6s,transform 0.6s;
+}
+
+.fade-in.visible {
+  opacity:1;
+  transform:translateY(0);
+}
+
+@media(max-width:900px) {
+  nav {
+    padding:0 20px;
+  }
+
+  .nav-links {
+    display:none;
+  }
+
+  .hamburger {
+    display:flex;
+  }
+
+  .inv-grid {
+    grid-template-columns:1fr 1fr;
+  }
+
+  .market-section,.inv-section,.blog-section {
+    padding:50px 24px;
+  }
+
+  .footer-grid {
+    grid-template-columns:1fr 1fr;
+  }
+
+  footer {
+    padding:40px 24px 24px;
+  }
+
+  .blog-cards {
+    grid-template-columns:1fr;
+  }
+}
+
+@media(max-width:600px) {
+  .inv-grid {
+    grid-template-columns:1fr;
+  }
+
+  .footer-grid {
+    grid-template-columns:1fr;
+  }
+
+  .hero-stats {
+    gap:28px;
+  }
+}
+</style>
+</head>
+<body>
+
+<div id="nav-placeholder"></div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-badge">🚀 Smart Investing for Everyone</div>
+  <h1>FutureFund<br/><span>Guide</span></h1>
+  <p class="hero-sub">Plan Today, Grow Tomorrow — Your comprehensive guide to building wealth through intelligent investment decisions.</p>
+  <div class="hero-btns">
+    <a href="advisor.html" class="btn-primary" onclick="return guardedNav(event,'advisor.html')">Get Investment Advice</a>
+    <a href="#investment-types" class="btn-outline">Explore Options</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">6+</div><div class="stat-label">Investment Types</div></div>
+    <div class="stat"><div class="stat-num">18%</div><div class="stat-label">Avg. Equity Returns</div></div>
+    <div class="stat"><div class="stat-num">10K+</div><div class="stat-label">Investors Guided</div></div>
+    <div class="stat"><div class="stat-num">Free</div><div class="stat-label">Smart Advisor Tool</div></div>
+  </div>
+</section>
+
+<!-- MARKET CHART -->
+<section class="market-section" id="market">
+  <div class="container">
+    <div class="section-label">Market Trends</div>
+    <h2 class="section-title">Market Overview</h2>
+    <p class="section-desc">Track the performance of major asset classes to make informed investment decisions.</p>
+    <div class="chart-card fade-in">
+      <div class="chart-header">
+        <span class="chart-title">Asset Performance — 2024</span>
+        <div class="chart-pills">
+          <span class="pill active" onclick="switchChart('all',this)">All</span>
+          <span class="pill" onclick="switchChart('equity',this)">Equity</span>
+          <span class="pill" onclick="switchChart('debt',this)">Debt</span>
+        </div>
+      </div>
+      <canvas id="marketChart" height="90"></canvas>
+    </div>
+  </div>
+</section>
+
+<!-- INVESTMENT TYPES -->
+<section class="inv-section" id="investment-types">
+  <div class="container">
+    <div class="section-label">Investment Types</div>
+    <h2 class="section-title">Explore All Investment Options</h2>
+    <p class="section-desc">From high-growth equities to stable fixed deposits — find what suits your financial goals.</p>
+    <div class="inv-grid fade-in">
+      <a class="inv-card" href="stocks.html">
+        <div class="inv-icon" style="background:rgba(26,107,255,0.15)">📊</div>
+        <h3>Stocks</h3>
+        <p>Own a piece of publicly listed companies and earn through price appreciation and dividends.</p>
+        <ul class="benefits"><li>High long-term return potential (12–18%)</li><li>Liquidity — buy/sell anytime</li><li>Ownership in companies</li></ul>
+        <div class="risk-bar"><div class="risk-label-row"><span>Risk Level</span><span style="color:var(--red)">High</span></div><div class="risk-track"><div class="risk-fill risk-high"></div></div></div>
+      </a>
+      <a class="inv-card" href="mutual-funds.html">
+        <div class="inv-icon" style="background:rgba(0,212,170,0.12)">🏦</div>
+        <h3>Mutual Funds</h3>
+        <p>Professionally managed pools of money investing in diversified portfolios of assets.</p>
+        <ul class="benefits"><li>Professional fund management</li><li>Diversification across sectors</li><li>SIP starting from ₹500/month</li></ul>
+        <div class="risk-bar"><div class="risk-label-row"><span>Risk Level</span><span style="color:var(--gold)">Medium</span></div><div class="risk-track"><div class="risk-fill risk-med"></div></div></div>
+      </a>
+      <a class="inv-card" href="crypto.html">
+        <div class="inv-icon" style="background:rgba(244,197,66,0.12)">₿</div>
+        <h3>Cryptocurrency</h3>
+        <p>Digital assets built on blockchain technology offering high-risk, high-reward potential.</p>
+        <ul class="benefits"><li>Decentralised, 24/7 markets</li><li>Massive upside potential</li><li>Hedge against inflation</li></ul>
+        <div class="risk-bar"><div class="risk-label-row"><span>Risk Level</span><span style="color:var(--red)">Very High</span></div><div class="risk-track"><div class="risk-fill risk-high"></div></div></div>
+      </a>
+      <a class="inv-card" href="gold.html">
+        <div class="inv-icon" style="background:rgba(244,197,66,0.12)">🥇</div>
+        <h3>Gold</h3>
+        <p>The timeless safe-haven asset offering stability and a hedge against economic uncertainty.</p>
+        <ul class="benefits"><li>Store of value for centuries</li><li>Inflation hedge</li><li>Portfolio diversifier</li></ul>
+        <div class="risk-bar"><div class="risk-label-row"><span>Risk Level</span><span style="color:var(--teal)">Low–Medium</span></div><div class="risk-track"><div class="risk-fill risk-low" style="width:45%"></div></div></div>
+      </a>
+      <a class="inv-card" href="real-estate.html">
+        <div class="inv-icon" style="background:rgba(26,107,255,0.15)">🏘️</div>
+        <h3>Real Estate</h3>
+        <p>Tangible property investment providing rental income and long-term capital appreciation.</p>
+        <ul class="benefits"><li>Passive rental income</li><li>Tangible physical asset</li><li>Long-term capital gains</li></ul>
+        <div class="risk-bar"><div class="risk-label-row"><span>Risk Level</span><span style="color:var(--gold)">Medium</span></div><div class="risk-track"><div class="risk-fill risk-med"></div></div></div>
+      </a>
+      <a class="inv-card" href="fixed-deposit.html">
+        <div class="inv-icon" style="background:rgba(0,212,170,0.12)">🔒</div>
+        <h3>Fixed Deposit</h3>
+        <p>Guaranteed returns on deposited capital over a fixed period — the safest investment option.</p>
+        <ul class="benefits"><li>Guaranteed returns (6–8%)</li><li>Capital fully protected</li><li>Flexible tenure options</li></ul>
+        <div class="risk-bar"><div class="risk-label-row"><span>Risk Level</span><span style="color:var(--teal)">Low</span></div><div class="risk-track"><div class="risk-fill risk-low"></div></div></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section class="blog-section" id="blog">
+  <div class="container">
+    <div class="section-label">Investor Wisdom</div>
+    <h2 class="section-title" style="text-align:center;">Learn from the Greatest</h2>
+    <p class="section-desc" style="text-align:center;max-width:560px;margin:0 auto 48px;">The investment philosophies of legendary investors who built extraordinary wealth through patience and discipline.</p>
+    <div class="blog-cards">
+      <div class="blog-card fade-in">
+        <div class="blog-img">🦅</div>
+        <div class="blog-body">
+          <span class="blog-tag">Value Investing</span>
+          <h3>Warren Buffett</h3>
+          <p>Born in 1930, Warren Buffett — the "Oracle of Omaha" — is the most successful investor of the 20th century. As chairman of Berkshire Hathaway, he has compounded wealth at ~20% CAGR for over 60 years, transforming a struggling textile company into a $900B+ conglomerate.</p>
+          <blockquote>"The stock market is a device for transferring money from the impatient to the patient."</blockquote>
+        </div>
+      </div>
+      <div class="blog-card fade-in">
+        <div class="blog-img">🦁</div>
+        <div class="blog-body">
+          <span class="blog-tag">Growth Investing</span>
+          <h3>Rakesh Jhunjhunwala</h3>
+          <p>Known as India's Warren Buffett, Rakesh Jhunjhunwala (1960–2022) started investing at 18 with just ₹5,000 and grew his portfolio to over ₹40,000 crores. He believed deeply in India's demographic dividend and the power of patience.</p>
+          <blockquote>"I believe India is on the cusp of an economic revolution. If you want to be rich, invest in India's growth."</blockquote>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="nav-logo" style="display:block;margin-bottom:12px;">FutureFund Guide</a>
+      <p>Your trusted companion for navigating the world of investments.</p>
+    </div>
+    <div class="footer-col"><h5>Investments</h5><ul>
+      <li><a href="stocks.html">Stocks</a></li><li><a href="mutual-funds.html">Mutual Funds</a></li>
+      <li><a href="crypto.html">Cryptocurrency</a></li><li><a href="gold.html">Gold</a></li>
+      <li><a href="real-estate.html">Real Estate</a></li><li><a href="fixed-deposit.html">Fixed Deposit</a></li>
+    </ul></div>
+    <div class="footer-col"><h5>Tools</h5><ul>
+      <li><a href="advisor.html">Investment Advisor</a></li>
+      <li><a href="fixed-deposit.html#calculator">FD Calculator</a></li>
+    </ul></div>
+    <div class="footer-col"><h5>Account</h5><ul>
+      <li><a href="login.html">Login</a></li>
+      <li><a href="login.html">Register</a></li>
+    </ul></div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 FutureFund Guide. For educational purposes only — not financial advice.</p>
+  </div>
+</footer>
+
+<script src="auth-mysql.js"></script>
+<script src="nav.js"></script>
+<script>
+buildNav('home');
+
+function guardedNav(e, page) {
+  if (!FFG_AUTH.isLoggedIn()) {
+    e.preventDefault();
+    FFG_AUTH.showLoginAlert();
+    return false;
+  }
+  return true;
+}
+
+// Market chart
+let marketChart;
+window.addEventListener('load', () => {
+  const ctx = document.getElementById('marketChart').getContext('2d');
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  marketChart = new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: months,
+      datasets: [
+        {label:'Nifty 50',data:[21500,21200,22100,22800,23100,22400,23800,24200,24600,24100,24900,25200],borderColor:'#1a6bff',backgroundColor:'rgba(26,107,255,0.08)',tension:0.4,fill:true,borderWidth:2.5,pointRadius:4},
+        {label:'Gold (₹/10g × 100)',data:[630,640,650,680,700,710,720,715,725,735,740,750],borderColor:'#f4c542',backgroundColor:'rgba(244,197,66,0.05)',tension:0.4,fill:false,borderWidth:2,pointRadius:3},
+        {label:'FD Rate (%×1000)',data:[75,75,75,75,75,75,75,75,75,75,75,75],borderColor:'#00d4aa',backgroundColor:'rgba(0,212,170,0.05)',tension:0,fill:false,borderWidth:1.5,borderDash:[5,3],pointRadius:2},
+      ]
+    },
+    options:{
+      responsive:true,
+      plugins:{legend:{labels:{color:'#7a8fa8',font:{family:'DM Sans',size:11}}}},
+      scales:{
+        x:{ticks:{color:'#4a607a',font:{size:11}},grid:{color:'rgba(255,255,255,0.04)'}},
+        y:{ticks:{color:'#4a607a',font:{size:11}},grid:{color:'rgba(255,255,255,0.04)'}}
+      }
+    }
+  });
+});
+
+function switchChart(type, el) {
+  document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  if (!marketChart) return;
+  if (type === 'equity') {
+    marketChart.data.datasets.forEach((d,i) => d.hidden = i !== 0);
+  } else if (type === 'debt') {
+    marketChart.data.datasets.forEach((d,i) => d.hidden = i !== 2);
+  } else {
+    marketChart.data.datasets.forEach(d => d.hidden = false);
+  }
+  marketChart.update();
+}
+
+// Fade-in observer
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
